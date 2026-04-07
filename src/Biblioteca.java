@@ -16,42 +16,29 @@ public class Biblioteca{
         this.usuarios.add(usuario);
     }
 
-    public Livro buscarLivro(String titulo){
-        for(Livro livro : livros){
-            if(livro.getTitulo().equals(titulo)){
+    public Livro buscarLivro(String titulo) {
+        for (Livro livro : livros) {
+            if (livro.getTitulo().equalsIgnoreCase(titulo)) {
                 return livro;
             }
         }
         return null;
     }
 
-    public Livro emprestarLivro(String titulo){
+    public Livro emprestarLivro(String titulo) {
         Livro livro = this.buscarLivro(titulo);
-            if(livro != null){
-                if (livro.getDisponivel()){
-                  livro.setDisponivel(false);
-                }
-                else{
-                    System.out.println("O livro já está em uso.");
-                }
-                return livro;
-            }
+
+        if (livro == null) {
+            System.out.println("Livro não encontrado.");
             return null;
-    }
-
-    public Livro devolverLivro(String titulo){
-        Livro livro = this.buscarLivro(titulo);
-        if(livro != null){
-            if (livro.getDisponivel()){
-                System.out.println("Livro não pode ser devolvido.");
-            }
-            else{
-                livro.setDisponivel(true);
-            }
-            return livro;
         }
-        return null;
+
+        if (livro.getDisponivel()) {
+            livro.setDisponivel(false);
+            System.out.println("Livro emprestado com sucesso!");
+            return livro;
+        } else {
+            System.out.println("O livro " + titulo + " já está em uso.");
+            return null;
+        }
     }
-}
-
-
